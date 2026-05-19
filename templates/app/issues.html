@@ -1,0 +1,44 @@
+{% extends "app/base.html" %}
+
+{% block title %}Операції | ЛР4 Облік ПММ{% endblock %}
+
+{% block content %}
+<section class="page-head">
+    <div>
+        <h1>Журнал операцій видачі</h1>
+        <p>Сторінка показує фіксовані записи та результат передавання даних з POST-форми через redirect.</p>
+    </div>
+</section>
+
+{% if new_fuel_id %}
+<section class="flash">
+    Передано нову операцію: ПММ #{{ new_fuel_id }}, {{ new_amount }} л, {{ new_destination }}.
+    У цій лабораторній дані не записуються у БД.
+</section>
+{% endif %}
+
+<section class="panel table-panel">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>ПММ</th>
+                <th>Обсяг, л</th>
+                <th>Куди видано</th>
+                <th>Дата операції</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for issue in issues %}
+            <tr>
+                <td>{{ issue.id }}</td>
+                <td>{{ issue.fuel_item.name }}</td>
+                <td>{{ issue.amount_liters }}</td>
+                <td>{{ issue.destination }}</td>
+                <td>{{ issue.issued_at }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ЛР4 Облік ПММ{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="brand">
+            <a href="{% url 'home' %}">ЛР4: Облік ПММ</a>
+            <p>Django + URLs + Views + Templates</p>
+        </div>
+        <nav class="nav-links">
+            <a href="{% url 'home' %}">Головна</a>
+            <a href="{% url 'fuels' %}">ПММ</a>
+            <a href="{% url 'fuel_types' %}">Типи ПММ</a>
+            <a href="{% url 'issues' %}">Операції</a>
+        </nav>
+        <div class="auth-box">
+            <span>Без бази даних</span>
+        </div>
+    </header>
+
+    <main class="page">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

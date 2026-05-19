@@ -1,0 +1,37 @@
+{% extends "app/base.html" %}
+
+{% block title %}Типи ПММ | ЛР4 Облік ПММ{% endblock %}
+
+{% block content %}
+<section class="page-head">
+    <div>
+        <h1>Типи паливно-мастильних матеріалів</h1>
+        <p>Кожен тип пов'язаний з позиціями ПММ через поле <code>fuel_type_id</code> у фіксованих даних.</p>
+    </div>
+</section>
+
+<section class="panel table-panel">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Назва</th>
+                <th>Опис</th>
+                <th>Позицій на складі</th>
+                <th>Дія</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for fuel_type in fuel_types %}
+            <tr>
+                <td>{{ fuel_type.id }}</td>
+                <td>{{ fuel_type.name }}</td>
+                <td>{{ fuel_type.description }}</td>
+                <td>{{ fuel_type.fuel_count }}</td>
+                <td><a href="{% url 'fuels' %}?type={{ fuel_type.id }}">Показати</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

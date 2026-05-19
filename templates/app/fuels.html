@@ -1,0 +1,64 @@
+{% extends "app/base.html" %}
+
+{% block title %}ПММ | ЛР4 Облік ПММ{% endblock %}
+
+{% block content %}
+<section class="page-head with-action">
+    <div>
+        <h1>Складські позиції ПММ</h1>
+        <p>Сторінка показує фіксований список даних та приклад параметра рядка запиту <code>?type=</code>.</p>
+    </div>
+</section>
+
+<section class="panel">
+    <form class="stack-form" action="{% url 'fuels' %}" method="get">
+        <label>
+            Тип ПММ
+            <select name="type">
+                <option value="">Усі типи</option>
+                {% for fuel_type in fuel_types %}
+                <option value="{{ fuel_type.id }}" {% if selected_type == fuel_type.id|stringformat:"s" %}selected{% endif %}>
+                    {{ fuel_type.name }}
+                </option>
+                {% endfor %}
+            </select>
+        </label>
+        <button type="submit" class="primary-btn">Показати</button>
+    </form>
+</section>
+
+<section class="panel table-panel">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Найменування</th>
+                <th>Постачальник</th>
+                <th>Тип ПММ</th>
+                <th>Залишок, л</th>
+                <th>Ціна за л, грн</th>
+                <th>Дії</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for fuel in fuels %}
+            <tr>
+                <td>{{ fuel.id }}</td>
+                <td>{{ fuel.name }}</td>
+                <td>{{ fuel.supplier }}</td>
+                <td>{{ fuel.fuel_type.name }}</td>
+                <td>{{ fuel.quantity_liters }}</td>
+                <td>{{ fuel.unit_price }}</td>
+                <td class="actions">
+                    <a href="{% url 'fuel_detail' fuel.id %}">Перегляд</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7">Для вибраного типу немає позицій.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}
